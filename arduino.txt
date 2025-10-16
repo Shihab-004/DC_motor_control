@@ -1,0 +1,39 @@
+int enA = 3;   // PWM pin
+int in1 = 4;
+int in2 = 5;
+
+void setup() {
+  pinMode(enA, OUTPUT);
+  pinMode(in1, OUTPUT);
+  pinMode(in2, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  if (Serial.available()) {
+    String command = Serial.readStringUntil('\n');
+    command.trim();
+
+    if (command == "ON") {
+      digitalWrite(in1, HIGH);
+      digitalWrite(in2, LOW);
+      analogWrite(enA, 255); // full speed
+    }
+    else if (command == "OFF") {
+      analogWrite(enA, 0); // stop
+    }
+    else if (command.startsWith("SPEED")) {
+      int val = command.substring(6).toInt();
+      int pwmVal = map(val, 0, 100, 0, 255);
+      analogWrite(enA, pwmVal);
+    }
+    else if (command == "DIR-FWD") {
+      digitalWrite(in1, HIGH);
+      digitalWrite(in2, LOW);
+    }
+    else if (command == "DIR-REV") {
+      digitalWrite(in1, LOW);
+      digitalWrite(in2, HIGH);
+    }
+  }
+}

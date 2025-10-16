@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLDC Motor Control</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>EEE-2288 Project Showcasing</h1>
+    <h1>Group 1</h1>
+<h2>⚙️ DC Motor Control Panel</h2>
+
+    <div class="controls">
+      <button id="onBtn" class="btn glow">🟢 Start</button>
+      <button id="offBtn" class="btn glow red">🔴 Stop</button>
+    </div>
+
+    <div class="sliderBox">
+      <h2>Speed Control</h2>
+      <input type="range" id="speedSlider" min="0" max="100" value="0" />
+      <span id="speedValue">0%</span>
+    </div>
+
+    <div class="directionBox">
+      <h2>Direction</h2>
+      <button id="forwardBtn" class="btn small">Forward ⏩</button>
+      <button id="reverseBtn" class="btn small">⏪ Reverse</button>
+    </div>
+
+    <div class="status">
+      <p id="statusText">Motor Status: <span>OFF</span></p>
+    </div>
+  </div>
+
+  <canvas id="bg"></canvas>
+  <script src="script.js"></script>
+</body>
+</html>
